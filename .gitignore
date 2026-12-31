@@ -1,0 +1,8 @@
+# 忽略数据与临时文件，防止误提交员工考核资料
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.zip
+.DS_Store
+Thumbs.db
