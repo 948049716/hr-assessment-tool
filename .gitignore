@@ -6,3 +6,9 @@
 *.zip
 .DS_Store
 Thumbs.db
+
+# 允许提交已彻底脱敏的示例模板文件
+!samples/
+!samples/示例_考核数据.xlsx
+!samples/示例_季度考核表模板.docx
+!samples/示例_考核模板合集.zip

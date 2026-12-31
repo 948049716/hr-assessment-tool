@@ -421,15 +421,888 @@ input[type=file]::file-selector-button:hover{
   vertical-align:1px;
 }
 
+/* 顶部 Tab 导航栏 */
+.tabs-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.tabs{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px;
+  background:rgba(255,255,255,.88);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 4px 14px rgba(15,23,42,.04);
+}
+.tab-btn{
+  border:0;
+  background:transparent;
+  color:#475569;
+  font-size:14px;
+  font-weight:600;
+  padding:9px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.tab-btn:hover{
+  color:var(--text);
+  background:#f1f5f9;
+}
+.tab-btn.active{
+  background:linear-gradient(135deg,#1677ff 0%,#2563eb 100%);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(22,119,255,.26);
+}
+.tab-pill{
+  font-size:11px;
+  font-weight:600;
+  padding:1px 7px;
+  border-radius:999px;
+  background:#e2e8f0;
+  color:#334155;
+}
+.tab-btn.active .tab-pill{
+  background:rgba(255,255,255,.22);
+  color:#fff;
+}
+.tab-panel{
+  display:none;
+}
+.tab-panel.active{
+  display:block;
+}
+
+/* ZIP 压缩包快捷导入条 */
+.zip-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 14px;
+  margin-bottom:14px;
+  border-radius:12px;
+  border:1.5px dashed #c4b5fd;
+  background:linear-gradient(90deg,#f5f3ff 0%,#eef2ff 100%);
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.zip-bar:hover,
+.zip-bar.drag-over{
+  border-color:#7c3aed;
+  box-shadow:0 4px 14px rgba(124,58,237,.12);
+}
+.zip-bar.has-zip{
+  border-style:solid;
+  border-color:#8b5cf6;
+}
+.zip-bar-info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.zip-badge{
+  flex:none;
+  padding:3px 8px;
+  border-radius:7px;
+  background:#7c3aed;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.04em;
+}
+.zip-text{
+  font-size:13px;
+  color:#3b0764;
+  line-height:1.45;
+  word-break:break-all;
+}
+.zip-text small{
+  display:block;
+  color:#6d28d9;
+  font-size:12px;
+  margin-top:1px;
+}
+.zip-upload-btn{
+  flex:none;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 14px;
+  border-radius:9px;
+  background:#fff;
+  border:1px solid #c4b5fd;
+  color:#6d28d9;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease;
+}
+.zip-upload-btn:hover{
+  background:#ede9fe;
+  border-color:#7c3aed;
+}
+.zip-upload-btn input{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+}
+
+/* 首页底部：操作步骤与纯代码动画演示 */
+.demo-card{
+  margin-top:20px;
+  padding:22px 24px 24px;
+}
+.demo-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+.demo-title-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.demo-title-group h2{
+  margin:0;
+  font-size:17px;
+  font-weight:700;
+  color:var(--text);
+}
+.demo-sub-pill{
+  font-size:12px;
+  font-weight:600;
+  color:#6d28d9;
+  background:#f3e8ff;
+  border:1px solid #e9d5ff;
+  padding:3px 10px;
+  border-radius:999px;
+}
+.demo-controls{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.demo-ctrl-btn{
+  border:1px solid var(--border);
+  background:#fff;
+  color:#334155;
+  border-radius:8px;
+  padding:6px 12px;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.demo-ctrl-btn:hover{
+  background:#f8fafc;
+  border-color:#94a3b8;
+  color:var(--text);
+}
+
+.demo-steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+.demo-step{
+  position:relative;
+  border:1px solid var(--border);
+  background:#f8fafc;
+  border-radius:12px;
+  padding:12px 14px 14px;
+  text-align:left;
+  cursor:pointer;
+  overflow:hidden;
+  transition:border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.demo-step:hover{
+  border-color:#93c5fd;
+  background:#f8fbff;
+}
+.demo-step.active{
+  border-color:var(--blue);
+  background:#eff6ff;
+  box-shadow:0 4px 14px rgba(22,119,255,.10);
+}
+.demo-step-num{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:#64748b;
+  margin-bottom:4px;
+}
+.demo-step.active .demo-step-num{
+  color:var(--blue);
+}
+.demo-step-title{
+  font-size:14px;
+  font-weight:700;
+  color:var(--text);
+  margin:0 0 4px;
+}
+.demo-step-desc{
+  font-size:12px;
+  color:#64748b;
+  line-height:1.5;
+  margin:0;
+}
+.demo-step-bar{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:3px;
+  background:transparent;
+}
+.demo-step-bar > i{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#1677ff,#7c3aed);
+}
+.demo-step.active .demo-step-bar > i{
+  animation:demoBarFill 3.6s linear forwards;
+}
+.demo-card.paused .demo-step.active .demo-step-bar > i{
+  animation-play-state:paused;
+}
+@keyframes demoBarFill{
+  from{width:0}
+  to{width:100%}
+}
+
+.demo-stage{
+  position:relative;
+  border-radius:14px;
+  border:1px solid #dbeafe;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(22,119,255,.07),transparent 42%),
+    radial-gradient(circle at 82% 80%,rgba(124,58,237,.07),transparent 42%),
+    linear-gradient(180deg,#f8fbff 0%,#f1f5f9 100%);
+  padding:20px;
+  overflow:hidden;
+}
+.stage-grid{
+  display:grid;
+  grid-template-columns:1fr 56px 1.25fr 56px 1fr;
+  align-items:center;
+  gap:8px;
+}
+.stage-node{
+  background:#fff;
+  border:1px solid #e2e8f0;
+  border-radius:14px;
+  padding:14px;
+  min-height:224px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 6px 18px rgba(15,23,42,.05);
+  transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.stage-node-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:#475569;
+  margin-bottom:10px;
+}
+.stage-tag{
+  font-size:11px;
+  font-weight:600;
+  padding:2px 7px;
+  border-radius:999px;
+  background:#f1f5f9;
+  color:#475569;
+}
+.stage-tag.purple{
+  background:#f3e8ff;
+  color:#7c3aed;
+}
+.stage-tag.green{
+  background:#dcfce7;
+  color:#15803d;
+}
+.stage-tag.blue{
+  background:#dbeafe;
+  color:#1d4ed8;
+}
+
+/* 输入端文件卡 */
+.file-chip{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1px solid #e2e8f0;
+  background:#f8fafc;
+  margin-bottom:8px;
+  transition:transform .3s ease,border-color .3s ease,background .3s ease,box-shadow .3s ease;
+}
+.file-chip:last-child{margin-bottom:0;}
+.chip-icon{
+  width:30px;
+  height:30px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  font-weight:800;
+  color:#fff;
+  flex:none;
+}
+.chip-icon.xlsx{background:linear-gradient(135deg,#16a34a,#15803d);}
+.chip-icon.docx{background:linear-gradient(135deg,#2563eb,#1d4ed8);}
+.chip-icon.zip{background:linear-gradient(135deg,#8b5cf6,#6d28d9);}
+.chip-meta{min-width:0;flex:1;}
+.chip-name{
+  font-size:12px;
+  font-weight:700;
+  color:var(--text);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.chip-sub{
+  font-size:11px;
+  color:#64748b;
+}
+.or-divider{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:7px 0;
+  font-size:11px;
+  font-weight:600;
+  color:#7c3aed;
+}
+.or-divider::before,
+.or-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:#ddd6fe;
+}
+.zip-chip{
+  border-style:dashed;
+  border-color:#c4b5fd;
+  background:#faf5ff;
+}
+
+/* 流动轨道箭头 */
+.stage-arrow{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+}
+.arrow-track{
+  position:relative;
+  width:100%;
+  height:4px;
+  border-radius:999px;
+  background:#dbeafe;
+  overflow:hidden;
+}
+.arrow-pulse{
+  position:absolute;
+  top:0;
+  left:-40%;
+  width:42%;
+  height:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,#1677ff,#7c3aed);
+  opacity:.3;
+}
+.arrow-label{
+  font-size:10px;
+  font-weight:600;
+  color:#64748b;
+  white-space:nowrap;
+}
+@keyframes flowRight{
+  0%{left:-45%}
+  100%{left:105%}
+}
+
+/* 中间微型 Word 填表模拟 */
+.mini-doc{
+  border:1px solid #e2e8f0;
+  border-radius:10px;
+  padding:10px 12px;
+  background:#fff;
+  font-size:11px;
+}
+.mini-doc-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:6px;
+  margin-bottom:7px;
+  border-bottom:1.5px solid #e2e8f0;
+}
+.mini-logo{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-weight:700;
+  color:#1e293b;
+  font-size:11px;
+}
+.mini-logo i{
+  width:12px;
+  height:12px;
+  border-radius:3px;
+  background:var(--blue);
+  display:inline-block;
+}
+.mini-meta-row{
+  display:flex;
+  justify-content:space-between;
+  color:#475569;
+  margin-bottom:7px;
+  font-size:11px;
+}
+.mini-val{
+  font-weight:700;
+  color:#1d4ed8;
+  padding:0 4px;
+  border-radius:4px;
+  transition:background .3s ease,color .3s ease,opacity .3s ease;
+}
+.mini-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px;
+  margin-bottom:7px;
+}
+.mini-table td{
+  border:1px solid #e2e8f0;
+  padding:3px 6px;
+}
+.mini-table td:last-child{
+  text-align:right;
+  width:56px;
+  font-weight:700;
+  color:#1d4ed8;
+  font-family:Consolas,monospace;
+}
+.mini-score{
+  display:inline-block;
+  opacity:.32;
+  transform:translateY(3px);
+  transition:opacity .35s ease,transform .35s ease,background .35s ease;
+  padding:0 3px;
+  border-radius:4px;
+}
+.mini-grade{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  color:#334155;
+  padding-top:4px;
+}
+.grade-check{
+  font-weight:700;
+  color:#15803d;
+  background:#dcfce7;
+  padding:1px 6px;
+  border-radius:5px;
+  opacity:.35;
+  transform:scale(.92);
+  transition:opacity .3s ease,transform .3s ease;
+}
+
+/* 输出端 ZIP 打包卡 */
+.zip-output-box{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%);
+  border:1px solid #c4b5fd;
+  margin-bottom:8px;
+}
+.zip-prog-wrap{
+  height:6px;
+  border-radius:999px;
+  background:#e2e8f0;
+  overflow:hidden;
+  margin-bottom:9px;
+}
+.zip-prog-bar{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#1677ff,#7c3aed,#16a34a);
+  transition:width .55s ease;
+}
+.out-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+}
+.out-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11px;
+  padding:5px 8px;
+  border-radius:7px;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  color:#334155;
+  opacity:.4;
+  transform:translateX(-6px);
+  transition:opacity .35s ease,transform .35s ease,border-color .35s ease,background .35s ease;
+}
+.out-check{
+  color:#16a34a;
+  font-weight:800;
+}
+
+/* 动画阶段联动状态 */
+.demo-stage[data-step="1"] .node-input{
+  border-color:#7c3aed;
+  box-shadow:0 8px 24px rgba(124,58,237,.15);
+  transform:translateY(-2px);
+}
+.demo-stage[data-step="1"] .zip-chip{
+  border-color:#7c3aed;
+  background:#f3e8ff;
+  box-shadow:0 0 0 3px rgba(124,58,237,.12);
+  animation:zipPulse 1.5s ease-in-out infinite;
+}
+.demo-stage[data-step="1"] .file-chip:not(.zip-chip){
+  border-color:#93c5fd;
+  background:#eff6ff;
+}
+.demo-stage[data-step="1"] .arrow-1 .arrow-pulse{
+  opacity:1;
+  animation:flowRight 1.15s linear infinite;
+}
+@keyframes zipPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.025)}
+}
+
+.demo-stage[data-step="2"] .node-engine{
+  border-color:var(--blue);
+  box-shadow:0 8px 24px rgba(22,119,255,.16);
+  transform:translateY(-2px);
+}
+.demo-stage[data-step="2"] .arrow-1 .arrow-pulse{
+  opacity:1;
+  animation:flowRight 1.15s linear infinite;
+}
+.demo-stage[data-step="2"] .mini-score,
+.demo-stage[data-step="3"] .mini-score,
+.demo-stage[data-step="4"] .mini-score{
+  opacity:1;
+  transform:translateY(0);
+}
+.demo-stage[data-step="2"] .mini-score{
+  background:#dbeafe;
+}
+.demo-stage[data-step="2"] .mini-score.s1{transition-delay:.05s}
+.demo-stage[data-step="2"] .mini-score.s2{transition-delay:.18s}
+.demo-stage[data-step="2"] .mini-score.s3{transition-delay:.31s}
+.demo-stage[data-step="2"] .mini-score.s4{transition-delay:.44s}
+.demo-stage[data-step="2"] .mini-score.s5{transition-delay:.57s}
+.demo-stage[data-step="2"] .mini-score.s6{transition-delay:.70s}
+.demo-stage[data-step="2"] .grade-check,
+.demo-stage[data-step="3"] .grade-check,
+.demo-stage[data-step="4"] .grade-check{
+  opacity:1;
+  transform:scale(1);
+}
+
+.demo-stage[data-step="3"] .node-output,
+.demo-stage[data-step="4"] .node-output{
+  border-color:#16a34a;
+  box-shadow:0 8px 24px rgba(22,163,74,.14);
+  transform:translateY(-2px);
+}
+.demo-stage[data-step="3"] .arrow-2 .arrow-pulse{
+  opacity:1;
+  animation:flowRight 1.1s linear infinite;
+}
+.demo-stage[data-step="3"] .zip-prog-bar{
+  width:72%;
+}
+.demo-stage[data-step="4"] .zip-prog-bar{
+  width:100%;
+}
+.demo-stage[data-step="3"] .out-item.o1,
+.demo-stage[data-step="3"] .out-item.o2{
+  opacity:1;
+  transform:translateX(0);
+  border-color:#bbf7d0;
+  background:#f0fdf4;
+}
+.demo-stage[data-step="4"] .out-item{
+  opacity:1;
+  transform:translateX(0);
+  border-color:#86efac;
+  background:#f0fdf4;
+}
+.demo-stage[data-step="4"] .out-item.o2{transition-delay:.12s}
+.demo-stage[data-step="4"] .out-item.o3{transition-delay:.24s}
+.demo-stage[data-step="4"] .zip-output-box{
+  border-color:#16a34a;
+  background:linear-gradient(135deg,#ecfdf5 0%,#f0fdf4 100%);
+}
+
+.demo-caption{
+  margin-top:14px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.88);
+  border:1px solid #e2e8f0;
+  font-size:13px;
+  color:#334155;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.demo-caption strong{
+  color:var(--blue);
+}
+
+/* 示例模板下载 Tab */
+.sample-hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:22px 24px;
+  margin-bottom:18px;
+  border-radius:var(--radius);
+  border:1px solid #c7d2fe;
+  background:linear-gradient(135deg,#eff6ff 0%,#f5f3ff 100%);
+  box-shadow:0 8px 24px rgba(22,119,255,.07);
+  flex-wrap:wrap;
+}
+.sample-hero-info h2{
+  margin:0 0 6px;
+  font-size:19px;
+  color:var(--text);
+}
+.sample-hero-info p{
+  margin:0;
+  font-size:13px;
+  color:#475569;
+  line-height:1.65;
+}
+.sample-hero-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.dl-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:10px 18px;
+  border-radius:10px;
+  font-size:14px;
+  font-weight:600;
+  text-decoration:none;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .12s ease,box-shadow .18s ease,background .15s ease;
+}
+.dl-btn.primary{
+  background:linear-gradient(135deg,#1677ff 0%,#2563eb 100%);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(22,119,255,.24);
+}
+.dl-btn.primary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(22,119,255,.32);
+}
+.dl-btn.purple{
+  background:linear-gradient(135deg,#7c3aed 0%,#6d28d9 100%);
+  color:#fff;
+  box-shadow:0 6px 16px rgba(124,58,237,.24);
+}
+.dl-btn.purple:hover{
+  transform:translateY(-1px);
+}
+.dl-btn.ghost{
+  background:#fff;
+  color:#1d4ed8;
+  border-color:#bfdbfe;
+}
+.dl-btn.ghost:hover{
+  background:#eff6ff;
+}
+
+.samples-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-bottom:18px;
+}
+.sample-card{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
+}
+.sample-card-top{
+  display:flex;
+  align-items:flex-start;
+  gap:14px;
+}
+.sample-icon{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  flex:none;
+}
+.sample-icon.xlsx{background:linear-gradient(135deg,#16a34a,#15803d);}
+.sample-icon.docx{background:linear-gradient(135deg,#2563eb,#1d4ed8);}
+.sample-card h3{
+  margin:0 0 6px;
+  font-size:16px;
+  color:var(--text);
+}
+.sample-card p{
+  margin:0;
+  font-size:13px;
+  color:#64748b;
+  line-height:1.65;
+}
+.sample-bullets{
+  margin:0;
+  padding:10px 14px 10px 28px;
+  border-radius:10px;
+  background:#f8fafc;
+  border:1px solid #edf2f7;
+  font-size:12px;
+  color:#475569;
+  line-height:1.75;
+}
+.sample-card-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.sample-fname{
+  font-family:Consolas,monospace;
+  font-size:12px;
+  color:#64748b;
+}
+
+.spec-card{
+  padding:20px 22px;
+}
+.spec-card h3{
+  margin:0 0 6px;
+  font-size:15px;
+  color:var(--text);
+}
+.spec-card .spec-sub{
+  margin:0 0 14px;
+  font-size:13px;
+  color:#64748b;
+}
+.spec-table-wrap{
+  overflow-x:auto;
+}
+.spec-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13px;
+}
+.spec-table th,
+.spec-table td{
+  text-align:left;
+  padding:9px 12px;
+  border-bottom:1px solid #e2e8f0;
+}
+.spec-table th{
+  background:#f8fafc;
+  color:#475569;
+  font-weight:600;
+  font-size:12px;
+}
+.spec-table code{
+  background:#f1f5f9;
+  color:#1e293b;
+  padding:2px 6px;
+  border-radius:5px;
+  font-family:Consolas,monospace;
+  font-size:12px;
+}
+
 @media(max-width:920px){
   .layout{
+    grid-template-columns:1fr;
+  }
+  .demo-steps{
+    grid-template-columns:1fr 1fr;
+  }
+  .stage-grid{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  .stage-arrow{
+    display:none;
+  }
+  .samples-grid{
     grid-template-columns:1fr;
   }
 }
 @media(max-width:680px){
   .wrap{padding:18px 14px 28px;}
-  .main-card{padding:18px;}
-  .grid{grid-template-columns:1fr;}
+  .main-card,.demo-card,.sample-card,.spec-card{padding:18px;}
+  .grid,.demo-steps{grid-template-columns:1fr;}
+  .zip-bar{flex-direction:column;align-items:stretch;}
 }
 </style>
 </head>
@@ -443,93 +1316,374 @@ input[type=file]::file-selector-button:hover{
     <div class="badges">
       <span class="badge">纯浏览器本地处理</span>
       <span class="badge">保留原样式与 Logo</span>
+      <span class="badge">支持 ZIP 压缩包</span>
       <span class="badge">离线可用</span>
     </div>
   </div>
 
-  <div id="layout" class="layout">
-    <main class="card main-card">
-      <div class="section-label">
-        <span>文件上传与生成</span>
-      </div>
+  <div class="tabs-bar">
+    <nav class="tabs" role="tablist" aria-label="功能切换">
+      <button id="tab-generate" class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="panel-generate">
+        批量生成
+      </button>
+      <button id="tab-samples" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-samples">
+        示例模板下载
+        <span class="tab-pill">脱敏示例</span>
+      </button>
+    </nav>
+  </div>
 
-      <div class="grid">
-        <div id="excelBox" class="box">
-          <div class="box-head">
-            <span class="step-num">1</span>
-            <div>
-              <h3>上传 Excel 数据文件</h3>
-              <p class="box-desc">支持 .xlsx / .xls，第一行为表头</p>
+  <!-- Tab 1：批量生成首页 -->
+  <div id="panel-generate" class="tab-panel active" role="tabpanel" aria-labelledby="tab-generate">
+    <div id="layout" class="layout">
+      <main class="card main-card">
+        <div class="section-label">
+          <span>文件上传与生成</span>
+        </div>
+
+        <div class="grid">
+          <div id="excelBox" class="box">
+            <div class="box-head">
+              <span class="step-num">1</span>
+              <div>
+                <h3>上传 Excel 数据文件</h3>
+                <p class="box-desc">支持 .xlsx / .xls，第一行为表头</p>
+              </div>
+            </div>
+            <input id="excelFile" type="file" accept=".xlsx,.xls" />
+            <div id="excelMeta" class="file-meta">支持直接点击按钮选择 Excel 表格</div>
+          </div>
+
+          <div id="tplBox" class="box">
+            <div class="box-head">
+              <span class="step-num">2</span>
+              <div>
+                <h3>上传 Word 模板文件</h3>
+                <p class="box-desc">仅支持 .docx 格式模板</p>
+              </div>
+            </div>
+            <input id="templateFile" type="file" accept=".docx" />
+            <div id="tplMeta" class="file-meta">请使用 .docx 格式以完整保留原样式</div>
+          </div>
+        </div>
+
+        <div id="zipDropZone" class="zip-bar">
+          <div class="zip-bar-info">
+            <span class="zip-badge">ZIP</span>
+            <div id="zipMeta" class="zip-text">
+              也支持直接上传或拖入 <b>.zip 压缩包</b>
+              <small>自动识别包内的 Excel 数据表与 .docx Word 模板并一键填入上方</small>
             </div>
           </div>
-          <input id="excelFile" type="file" accept=".xlsx,.xls" />
-          <div id="excelMeta" class="file-meta">支持直接点击按钮选择 Excel 表格</div>
+          <label class="zip-upload-btn">
+            选择压缩包 (.zip)
+            <input id="zipFile" type="file" accept=".zip" />
+          </label>
         </div>
 
-        <div id="tplBox" class="box">
-          <div class="box-head">
-            <span class="step-num">2</span>
-            <div>
-              <h3>上传 Word 模板文件</h3>
-              <p class="box-desc">仅支持 .docx 格式模板</p>
-            </div>
+        <div class="warn">
+          <span class="warn-icon">!</span>
+          <div>
+            <b>提示：</b>为了完整保留 Word 原样式、Logo、表格和页眉页脚，请上传 <b>.docx</b> 模板。若手上为 .doc，请先用 Word 打开并另存为「Word 文档 (*.docx)」。
           </div>
-          <input id="templateFile" type="file" accept=".docx" />
-          <div id="tplMeta" class="file-meta">请使用 .docx 格式以完整保留原样式</div>
         </div>
-      </div>
 
-      <div class="warn">
-        <span class="warn-icon">!</span>
-        <div>
-          <b>提示：</b>为了完整保留 Word 原样式、Logo、表格和页眉页脚，请上传 <b>.docx</b> 模板。若手上为 .doc，请先用 Word 打开并另存为「Word 文档 (*.docx)」。
+        <button id="btn" class="primary-btn" onclick="generate()">开始生成考核表</button>
+
+        <div class="console">
+          <div class="console-bar">
+            <span class="status-pill">
+              <span id="statusDot" class="status-dot"></span>
+              <span id="statusLabel">运行状态</span>
+            </span>
+            <span>本地处理 · 不上传服务器</span>
+          </div>
+          <div id="log" class="log">等待上传文件...</div>
         </div>
-      </div>
+      </main>
 
-      <button id="btn" class="primary-btn" onclick="generate()">开始生成考核表</button>
-
-      <div class="console">
-        <div class="console-bar">
-          <span class="status-pill">
-            <span id="statusDot" class="status-dot"></span>
-            <span id="statusLabel">运行状态</span>
+      <aside id="changelogAside" class="card changelog-card" aria-label="更新日志">
+        <div class="changelog-head">
+          <span class="changelog-title-wrap">
+            <span class="changelog-title">更新日志</span>
+            <span class="changelog-count">7 项更新</span>
           </span>
-          <span>本地处理 · 不上传服务器</span>
         </div>
-        <div id="log" class="log">等待上传文件...</div>
-      </div>
-    </main>
+        <div id="changelogBody" class="changelog-body">
+          <ul class="changelog-list">
+            <li class="changelog-item highlight">
+              <span class="tag-new">最新</span>新增顶部 Tab 栏、脱敏示例模板下载（支持单独下载与 ZIP 打包）、ZIP 压缩包直传识别与操作动画演示。
+            </li>
+            <li class="changelog-item highlight">
+              <span class="tag-new">最新</span>修复“SLA/KPI达成”“项目与质量管理”“公司规范与内部运营”三项在不带“得分”后缀表头下无法填充的问题，并兼容旧表头与按表格维度行精准填分。
+            </li>
+            <li class="changelog-item">
+              内置全部依赖库（SheetJS / JSZip / FileSaver），完全离线可用，避免外网 CDN 加载失败报错。
+            </li>
+            <li class="changelog-item">
+              不再往模板后面的空白段落写入内容，避免底部多出一页空白页。
+            </li>
+            <li class="changelog-item">
+              “核心工作成果总结”和“综合评价”直接填在原来的提示行后面。
+            </li>
+            <li class="changelog-item">
+              仅修改 Word 文本节点而不重建页面，完整保留 Logo、图片、表格、页边距与字体样式。
+            </li>
+            <li class="changelog-item">
+              Excel 表头与内容自动清理普通空格、全角空格、换行及零宽隐藏字符。
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
 
-    <aside id="changelogAside" class="card changelog-card" aria-label="更新日志">
-      <div class="changelog-head">
-        <span class="changelog-title-wrap">
-          <span class="changelog-title">更新日志</span>
-          <span class="changelog-count">6 项修复</span>
-        </span>
+    <!-- 首页底部：操作步骤说明与纯代码动画演示 -->
+    <section id="demoCard" class="card demo-card" aria-label="操作步骤与动画演示">
+      <div class="demo-header">
+        <div class="demo-title-group">
+          <h2>操作步骤与动画演示</h2>
+          <span class="demo-sub-pill">支持单文件上传 &amp; ZIP 压缩包直传</span>
+        </div>
+        <div class="demo-controls">
+          <button id="demoPlayBtn" class="demo-ctrl-btn" type="button">暂停演示</button>
+          <button id="demoReplayBtn" class="demo-ctrl-btn" type="button">重新播放</button>
+        </div>
       </div>
-      <div id="changelogBody" class="changelog-body">
-        <ul class="changelog-list">
-          <li class="changelog-item highlight">
-            <span class="tag-new">最新</span>修复“SLA/KPI达成”“项目与质量管理”“公司规范与内部运营”三项在不带“得分”后缀表头下无法填充的问题，并兼容旧表头与按表格维度行精准填分。
-          </li>
-          <li class="changelog-item highlight">
-            <span class="tag-new">最新</span>内置全部依赖库（SheetJS / JSZip / FileSaver），完全离线可用，避免外网 CDN 加载失败报错。
-          </li>
-          <li class="changelog-item">
-            不再往模板后面的空白段落写入内容，避免底部多出一页空白页。
-          </li>
-          <li class="changelog-item">
-            “核心工作成果总结”和“综合评价”直接填在原来的提示行后面。
-          </li>
-          <li class="changelog-item">
-            仅修改 Word 文本节点而不重建页面，完整保留 Logo、图片、表格、页边距与字体样式。
-          </li>
-          <li class="changelog-item">
-            Excel 表头与内容自动清理普通空格、全角空格、换行及零宽隐藏字符。
-          </li>
+
+      <div class="demo-steps" role="list">
+        <button class="demo-step active" type="button" data-goto="1">
+          <div class="demo-step-num">STEP 01</div>
+          <p class="demo-step-title">上传文件或压缩包</p>
+          <p class="demo-step-desc">分别上传 Excel 与 .docx，或直接上传包含两者的 .zip 压缩包</p>
+          <span class="demo-step-bar"><i></i></span>
+        </button>
+        <button class="demo-step" type="button" data-goto="2">
+          <div class="demo-step-num">STEP 02</div>
+          <p class="demo-step-title">自动识别与精准填分</p>
+          <p class="demo-step-desc">按行填入基本信息、5 项评分、加权总分、等级勾选与评价</p>
+          <span class="demo-step-bar"><i></i></span>
+        </button>
+        <button class="demo-step" type="button" data-goto="3">
+          <div class="demo-step-num">STEP 03</div>
+          <p class="demo-step-title">批量生成并打包 ZIP</p>
+          <p class="demo-step-desc">按 Excel 行数批量生成保留样式的 .docx 并自动汇总打包</p>
+          <span class="demo-step-bar"><i></i></span>
+        </button>
+        <button class="demo-step" type="button" data-goto="4">
+          <div class="demo-step-num">STEP 04</div>
+          <p class="demo-step-title">解压即用 · 数据不离本地</p>
+          <p class="demo-step-desc">下载压缩包解压后即得按序命名的考核表，全程零服务器上传</p>
+          <span class="demo-step-bar"><i></i></span>
+        </button>
+      </div>
+
+      <div id="demoStage" class="demo-stage" data-step="1">
+        <div class="stage-grid">
+          <!-- 左：输入源（含压缩包支持） -->
+          <div class="stage-node node-input">
+            <div>
+              <div class="stage-node-head">
+                <span>① 输入文件</span>
+                <span class="stage-tag purple">支持 .zip</span>
+              </div>
+              <div class="file-chip">
+                <span class="chip-icon xlsx">XLSX</span>
+                <div class="chip-meta">
+                  <div class="chip-name">示例_考核数据.xlsx</div>
+                  <div class="chip-sub">3 行员工考核记录</div>
+                </div>
+              </div>
+              <div class="file-chip">
+                <span class="chip-icon docx">DOCX</span>
+                <div class="chip-meta">
+                  <div class="chip-name">季度考核表模板.docx</div>
+                  <div class="chip-sub">含页眉 Logo 与表格样式</div>
+                </div>
+              </div>
+              <div class="or-divider">或直接上传压缩包</div>
+              <div class="file-chip zip-chip">
+                <span class="chip-icon zip">ZIP</span>
+                <div class="chip-meta">
+                  <div class="chip-name">示例_考核模板合集.zip</div>
+                  <div class="chip-sub">自动拆包匹配 XLSX + DOCX</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 连接桥 1 -->
+          <div class="stage-arrow arrow-1" aria-hidden="true">
+            <div class="arrow-track"><span class="arrow-pulse"></span></div>
+            <span class="arrow-label">解析映射</span>
+          </div>
+
+          <!-- 中：Word 模板实时填表引擎 -->
+          <div class="stage-node node-engine">
+            <div>
+              <div class="stage-node-head">
+                <span>② 浏览器本地保留样式填表</span>
+                <span class="stage-tag blue">只改文字节点</span>
+              </div>
+              <div class="mini-doc">
+                <div class="mini-doc-top">
+                  <span class="mini-logo"><i></i>示例科技</span>
+                  <span style="color:#64748b">2026年第三季度考核表</span>
+                </div>
+                <div class="mini-meta-row">
+                  <span>被考核人：<span class="mini-val">张明</span></span>
+                  <span>岗位：<span class="mini-val">前端开发</span></span>
+                </div>
+                <table class="mini-table">
+                  <tr><td>工作交付 (30%)</td><td><span class="mini-score s1">28.5</span></td></tr>
+                  <tr><td>SLA/KPI 达成 (25%)</td><td><span class="mini-score s2">23.75</span></td></tr>
+                  <tr><td>项目与质量管理 (20%)</td><td><span class="mini-score s3">19</span></td></tr>
+                  <tr><td>客户满意 (20%)</td><td><span class="mini-score s4">19</span></td></tr>
+                  <tr><td>公司规范与内部运营 (5%)</td><td><span class="mini-score s5">4.75</span></td></tr>
+                  <tr><td><strong>合计 / 加权总分</strong></td><td><span class="mini-score s6">95</span></td></tr>
+                </table>
+                <div class="mini-grade">
+                  <span>绩效等级评定</span>
+                  <span class="grade-check">[√] (优) ≥ 90分</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 连接桥 2 -->
+          <div class="stage-arrow arrow-2" aria-hidden="true">
+            <div class="arrow-track"><span class="arrow-pulse"></span></div>
+            <span class="arrow-label">打包 ZIP</span>
+          </div>
+
+          <!-- 右：批量输出压缩包 -->
+          <div class="stage-node node-output">
+            <div>
+              <div class="stage-node-head">
+                <span>③ 批量输出压缩包</span>
+                <span class="stage-tag green">自动下载</span>
+              </div>
+              <div class="zip-output-box">
+                <span class="chip-icon zip">ZIP</span>
+                <div class="chip-meta">
+                  <div class="chip-name">考核表_保留样式.zip</div>
+                  <div class="chip-sub">共 3 份独立 Word 文档</div>
+                </div>
+              </div>
+              <div class="zip-prog-wrap">
+                <div class="zip-prog-bar"></div>
+              </div>
+              <ul class="out-list">
+                <li class="out-item o1"><span>01_张明_季度考核表.docx</span><span class="out-check">✓</span></li>
+                <li class="out-item o2"><span>02_李华_季度考核表.docx</span><span class="out-check">✓</span></li>
+                <li class="out-item o3"><span>03_王芳_季度考核表.docx</span><span class="out-check">✓</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-caption">
+          <span id="demoCaptionText"><strong>步骤 1：</strong>既可分别选择 Excel 与 .docx 模板，也可直接上传或拖入包含两个文件的 .zip 压缩包自动拆包载入。</span>
+          <span style="color:#64748b;font-size:12px;">点击上方任意步骤卡片可快速切换预览</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tab 2：示例模板下载 -->
+  <div id="panel-samples" class="tab-panel" role="tabpanel" aria-labelledby="tab-samples">
+    <div class="sample-hero">
+      <div class="sample-hero-info">
+        <h2>示例模板下载（已彻底脱敏）</h2>
+        <p>
+          以下示例基于真实考核表格式制作，已完全去除真实人员姓名、公司名称、项目信息与文档作者元数据，可直接下载参考或一键载入体验批量生成与 ZIP 压缩包导入功能。
+        </p>
+      </div>
+      <div class="sample-hero-actions">
+        <a class="dl-btn purple" href="samples/示例_考核模板合集.zip" download="示例_考核模板合集.zip">
+          打包下载示例压缩包 (.zip)
+        </a>
+        <button id="loadDemoBtn" class="dl-btn ghost" type="button">
+          一键载入示例并去生成
+        </button>
+      </div>
+    </div>
+
+    <div class="samples-grid">
+      <div class="card sample-card">
+        <div>
+          <div class="sample-card-top">
+            <span class="sample-icon xlsx">XLSX</span>
+            <div>
+              <h3>Excel 示例数据表</h3>
+              <p>包含标准 13 列表头与 3 条虚拟演示员工数据（覆盖优 / 良 / 中三个绩效等级），方便直接体验批量生成效果。</p>
+            </div>
+          </div>
+        </div>
+        <ul class="sample-bullets">
+          <li>完整保留表头底色与小数保留两位（<code>0.00</code>）格式</li>
+          <li>涵盖 <code>工作交付</code>、<code>SLA/KPI达成</code>、<code>项目与质量管理</code>、<code>客户满意</code>、<code>公司规范与内部运营</code> 全部 5 项评分列</li>
+          <li>可按此结构直接增删员工行，替换为您自己的考核数据</li>
         </ul>
+        <div class="sample-card-foot">
+          <span class="sample-fname">示例_考核数据.xlsx</span>
+          <a class="dl-btn primary" href="samples/示例_考核数据.xlsx" download="示例_考核数据.xlsx">下载 Excel 示例</a>
+        </div>
       </div>
-    </aside>
+
+      <div class="card sample-card">
+        <div>
+          <div class="sample-card-top">
+            <span class="sample-icon docx">DOCX</span>
+            <div>
+              <h3>Word 季度考核表模板</h3>
+              <p>完整保留 2 页考核表排版、表格边框、页眉示例 Logo 与字体样式，已还原为干净占位符模板。</p>
+            </div>
+          </div>
+        </div>
+        <ul class="sample-bullets">
+          <li>已替换为通用“示例科技”页眉 Logo，保留图片自动继承演示效果</li>
+          <li>“所属公司”预置为 <code>示例科技有限公司</code>（当 Excel 未填公司列时自动继承）</li>
+          <li>已彻底清理 Word 元数据（作者、修改人、原公司属性）</li>
+        </ul>
+        <div class="sample-card-foot">
+          <span class="sample-fname">示例_季度考核表模板.docx</span>
+          <a class="dl-btn primary" href="samples/示例_季度考核表模板.docx" download="示例_季度考核表模板.docx">下载 Word 模板</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card spec-card">
+      <h3>Excel 表头字段与兼容别名参考</h3>
+      <p class="spec-sub">工具会自动清理表头中的空格、换行与隐藏字符，以下标准列名及常见带“得分”后缀的旧表头均可直接识别：</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>字段含义</th>
+              <th>推荐标准表头</th>
+              <th>同时兼容的常见表头别名</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>基本信息</td>
+              <td><code>人员姓名</code> / <code>岗位</code> / <code>服务评价年度</code> / <code>服务评价季度</code></td>
+              <td><code>姓名</code>、<code>被考核人</code>、<code>职位</code>、<code>年度</code>、<code>季度</code>；<code>所属公司</code>（选填，留空则继承模板）</td>
+            </tr>
+            <tr>
+              <td>5 项维度评分</td>
+              <td><code>工作交付</code>、<code>SLA/KPI达成</code>、<code>项目与质量管理</code>、<code>客户满意</code>、<code>公司规范与内部运营</code></td>
+              <td>支持带 <code>得分</code> / <code>评分</code> / <code>分数</code> 后缀，如 <code>SLA/KPI达成得分</code>、<code>项目质量管理得分</code>、<code>内部运营得分</code> 等</td>
+            </tr>
+            <tr>
+              <td>汇总与评价</td>
+              <td><code>加权总分</code>、<code>绩效等级评定</code>、<code>核心工作成果总结</code>、<code>综合评价</code></td>
+              <td><code>总分</code>、<code>绩效等级</code>（优/良/中/待改进）、<code>工作成果总结</code>、<code>评价</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -544,12 +1698,92 @@ function setStatus(state, label){
 function log(msg){
   document.getElementById("log").textContent = msg;
   if(msg.startsWith("生成失败")) setStatus("error", "生成失败");
-  else if(msg.startsWith("完成")) setStatus("success", "生成完成");
+  else if(msg.startsWith("完成") || msg.startsWith("已从压缩包")) setStatus("success", msg.startsWith("完成") ? "生成完成" : "已载入文件");
   else if(msg.startsWith("正在") || msg.startsWith("已从模板")) setStatus("working", "处理中");
   else setStatus("", "运行状态");
 }
 
+function assignFileToInput(inputEl, fileObj){
+  const dt = new DataTransfer();
+  dt.items.add(fileObj);
+  inputEl.files = dt.files;
+  inputEl.dispatchEvent(new Event("change"));
+}
+
+async function importFromZipFile(zipFile){
+  const zipMeta = document.getElementById("zipMeta");
+  const zipDropZone = document.getElementById("zipDropZone");
+  try{
+    log("正在解析压缩包：" + zipFile.name + "...");
+    const buf = await zipFile.arrayBuffer();
+    const z = await JSZip.loadAsync(buf);
+    const entries = Object.values(z.files).filter(f => {
+      if(f.dir) return false;
+      const base = f.name.split("/").pop();
+      if(!base || f.name.startsWith("__MACOSX/") || base.startsWith(".") || base.startsWith("~$")) return false;
+      return true;
+    });
+
+    const excelEntry = entries.find(f => /\.(xlsx|xls)$/i.test(f.name));
+    const docxEntry = entries.find(f => /\.docx$/i.test(f.name));
+
+    if(!excelEntry && !docxEntry){
+      throw new Error("压缩包中未找到 .xlsx/.xls 数据表或 .docx Word 模板文件。");
+    }
+
+    const loaded = [];
+    if(excelEntry){
+      const bytes = await excelEntry.async("uint8array");
+      const name = excelEntry.name.split("/").pop();
+      const f = new File([bytes], name, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      assignFileToInput(document.getElementById("excelFile"), f);
+      loaded.push("Excel（" + name + "）");
+    }
+    if(docxEntry){
+      const bytes = await docxEntry.async("uint8array");
+      const name = docxEntry.name.split("/").pop();
+      const f = new File([bytes], name, { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+      assignFileToInput(document.getElementById("templateFile"), f);
+      loaded.push("Word 模板（" + name + "）");
+    }
+
+    if(zipDropZone) zipDropZone.classList.add("has-zip");
+    if(zipMeta){
+      zipMeta.innerHTML = `已从压缩包 <b>${zipFile.name}</b> 自动载入<small>${loaded.join(" + ")}</small>`;
+    }
+
+    if(excelEntry && docxEntry){
+      log(`已从压缩包自动载入：${loaded.join(" + ")}。\n现在可直接点击“开始生成考核表”。`);
+    }else{
+      const missing = !excelEntry ? "Excel 数据文件（.xlsx/.xls）" : "Word 模板文件（.docx）";
+      log(`已从压缩包载入：${loaded.join(" + ")}，但压缩包内缺少 ${missing}，请在上方手动补充后再生成。`);
+    }
+  }catch(e){
+    console.error(e);
+    log("生成失败：解析压缩包出错 - " + e.message);
+    alert("解析压缩包失败：" + e.message);
+  }
+}
+
 (function initUI(){
+  // 顶部 Tab 切换
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+  function switchTab(targetId){
+    tabBtns.forEach(btn => {
+      const active = btn.getAttribute("aria-controls") === targetId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    tabPanels.forEach(panel => {
+      panel.classList.toggle("active", panel.id === targetId);
+    });
+  }
+  tabBtns.forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("aria-controls")));
+  });
+
+  // 单个文件选择显示
   function bindFileMeta(inputId, boxId, metaId){
     const input = document.getElementById(inputId);
     const box = document.getElementById(boxId);
@@ -567,9 +1801,136 @@ function log(msg){
       }
     });
   }
-
   bindFileMeta("excelFile", "excelBox", "excelMeta");
   bindFileMeta("templateFile", "tplBox", "tplMeta");
+
+  // ZIP 压缩包选择与拖拽
+  const zipInput = document.getElementById("zipFile");
+  const zipDropZone = document.getElementById("zipDropZone");
+  if(zipInput){
+    zipInput.addEventListener("change", () => {
+      const f = zipInput.files && zipInput.files[0];
+      if(f) importFromZipFile(f);
+    });
+  }
+  if(zipDropZone){
+    ["dragenter","dragover"].forEach(ev => {
+      zipDropZone.addEventListener(ev, e => {
+        e.preventDefault();
+        zipDropZone.classList.add("drag-over");
+      });
+    });
+    ["dragleave","drop"].forEach(ev => {
+      zipDropZone.addEventListener(ev, e => {
+        e.preventDefault();
+        zipDropZone.classList.remove("drag-over");
+      });
+    });
+    zipDropZone.addEventListener("drop", e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if(!f) return;
+      if(!/\.zip$/i.test(f.name)){
+        alert("请拖入 .zip 格式的压缩包。");
+        return;
+      }
+      importFromZipFile(f);
+    });
+  }
+
+  // 示例页：一键载入示例压缩包并跳回生成页
+  const loadDemoBtn = document.getElementById("loadDemoBtn");
+  if(loadDemoBtn){
+    loadDemoBtn.addEventListener("click", async () => {
+      loadDemoBtn.disabled = true;
+      const origText = loadDemoBtn.textContent;
+      loadDemoBtn.textContent = "正在载入示例...";
+      try{
+        const res = await fetch("samples/示例_考核模板合集.zip");
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const file = new File([blob], "示例_考核模板合集.zip", { type: "application/zip" });
+        switchTab("panel-generate");
+        await importFromZipFile(file);
+      }catch(e){
+        alert("本地直接双击打开时浏览器可能限制自动读取示例包，请直接点击左侧「打包下载示例压缩包 (.zip)」后再上传使用。");
+      }finally{
+        loadDemoBtn.disabled = false;
+        loadDemoBtn.textContent = origText;
+      }
+    });
+  }
+
+  // 首页底部纯代码动画演示控制器
+  const demoCard = document.getElementById("demoCard");
+  const demoStage = document.getElementById("demoStage");
+  const demoCaptionText = document.getElementById("demoCaptionText");
+  const demoPlayBtn = document.getElementById("demoPlayBtn");
+  const demoReplayBtn = document.getElementById("demoReplayBtn");
+  const stepBtns = Array.from(document.querySelectorAll(".demo-step"));
+  const captions = {
+    1: "<strong>步骤 1：</strong>既可分别选择 Excel 与 .docx 模板，也可直接上传或拖入包含两个文件的 .zip 压缩包自动拆包载入。",
+    2: "<strong>步骤 2：</strong>工具在本地解析每行员工数据，精准匹配 5 项评分、加权总分、等级勾选与评语，完整保留模板原排版与页眉 Logo。",
+    3: "<strong>步骤 3：</strong>按 Excel 行数批量生成多份独立 .docx 考核表，并在浏览器内存中自动打包为统一的 .zip 压缩包。",
+    4: "<strong>步骤 4：</strong>浏览器自动下载压缩包，解压后即可获得按编号姓名命名的完整考核表，全程零数据上传服务器。"
+  };
+
+  let curStep = 1;
+  let playing = true;
+  let timer = null;
+
+  function renderStep(step){
+    curStep = step;
+    demoStage.setAttribute("data-step", String(step));
+    demoCaptionText.innerHTML = captions[step];
+    stepBtns.forEach(btn => {
+      const isCur = Number(btn.getAttribute("data-goto")) === step;
+      btn.classList.remove("active");
+      if(isCur){
+        void btn.offsetWidth;
+        btn.classList.add("active");
+      }
+    });
+  }
+
+  function startTimer(){
+    stopTimer();
+    timer = setInterval(() => {
+      renderStep(curStep >= 4 ? 1 : curStep + 1);
+    }, 3600);
+  }
+  function stopTimer(){
+    if(timer){ clearInterval(timer); timer = null; }
+  }
+
+  stepBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      renderStep(Number(btn.getAttribute("data-goto")));
+      if(playing) startTimer();
+    });
+  });
+
+  if(demoPlayBtn){
+    demoPlayBtn.addEventListener("click", () => {
+      playing = !playing;
+      demoCard.classList.toggle("paused", !playing);
+      demoPlayBtn.textContent = playing ? "暂停演示" : "继续播放";
+      if(playing) startTimer();
+      else stopTimer();
+    });
+  }
+
+  if(demoReplayBtn){
+    demoReplayBtn.addEventListener("click", () => {
+      playing = true;
+      demoCard.classList.remove("paused");
+      if(demoPlayBtn) demoPlayBtn.textContent = "暂停演示";
+      renderStep(1);
+      startTimer();
+    });
+  }
+
+  renderStep(1);
+  startTimer();
 })();
 
 function cleanText(v){
